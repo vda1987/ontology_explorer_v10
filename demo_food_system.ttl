@@ -1,0 +1,45 @@
+@prefix demo: <https://example.org/legreni/demo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/legreni/demo> a owl:Ontology ;
+    rdfs:label "LeGreNi — simplified demonstration ontology"@en ;
+    rdfs:comment "Illustrative teaching model for the graphical editor. Not the official LeGreNi ontology or real-world data."@en .
+
+# Actor types
+ demo:FoodSystemActor a owl:Class ;
+    rdfs:label "Food System Actor"@en ;
+    rdfs:comment "An actor participating in the food system."@en .
+ demo:Producer a owl:Class ; rdfs:subClassOf demo:FoodSystemActor ;
+    rdfs:label "Producer"@en ; rdfs:comment "An actor producing primary food resources."@en .
+ demo:FoodCompany a owl:Class ; rdfs:subClassOf demo:FoodSystemActor ;
+    rdfs:label "Food Company"@en ; rdfs:comment "An actor that processes food resources into food products."@en .
+ demo:RetailFoodService a owl:Class ; rdfs:subClassOf demo:FoodSystemActor ;
+    rdfs:label "Retail / Food Service"@en ; rdfs:comment "An actor distributing or serving food to consumers."@en .
+ demo:Consumer a owl:Class ; rdfs:subClassOf demo:FoodSystemActor ;
+    rdfs:label "Consumer"@en .
+
+# Resource types
+ demo:Resource a owl:Class ; rdfs:label "Resource"@en .
+ demo:PrimaryFoodAndBiomass a owl:Class ; rdfs:subClassOf demo:Resource ;
+    rdfs:label "Primary Food and Biomass"@en .
+ demo:FoodProduct a owl:Class ; rdfs:subClassOf demo:Resource ;
+    rdfs:label "Food Product"@en .
+
+# Possible activities (not assertions of current activity)
+ demo:canProduceResource a owl:ObjectProperty ;
+    rdfs:label "can produce resource"@en ; rdfs:domain demo:Producer ; rdfs:range demo:PrimaryFoodAndBiomass .
+ demo:canProcessResource a owl:ObjectProperty ;
+    rdfs:label "can process resource"@en ; rdfs:domain demo:FoodCompany ; rdfs:range demo:PrimaryFoodAndBiomass .
+ demo:canProvideResource a owl:ObjectProperty ;
+    rdfs:label "can provide resource"@en ; rdfs:domain demo:FoodSystemActor ; rdfs:range demo:Resource .
+ demo:canReceiveResource a owl:ObjectProperty ;
+    rdfs:label "can receive resource"@en ; rdfs:domain demo:FoodSystemActor ; rdfs:range demo:Resource .
+
+# Example attributes; no actual values are asserted.
+ demo:Name a owl:DatatypeProperty ; rdfs:label "Name"@en ;
+    rdfs:domain demo:FoodSystemActor ; rdfs:range xsd:string .
+ demo:NodeID a owl:DatatypeProperty ; rdfs:label "Node ID"@en ;
+    rdfs:domain demo:FoodSystemActor ; rdfs:range xsd:integer .
