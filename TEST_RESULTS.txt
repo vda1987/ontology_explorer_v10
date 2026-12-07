@@ -1,0 +1,45 @@
+V10.0 prototype validation
+
+- Python syntax compilation: app.py, ontology_engine.py, legacy_editor.py, test_engine.py passed.
+- Node.js syntax checks: embedded editor JavaScript, including real sample payload, passed.
+- Six unit tests (test_engine.py): passed.
+- Real ontology snapshots parsed and indexed:
+  FoodOn: 401440 RDF triples, 39742 named concepts, 55454 projected relations.
+  AgrO: 75423 RDF triples, 4443 named concepts, 6930 projected relations.
+  ENVO: 110465 RDF triples, 7123 named concepts, 11337 projected relations.
+- Search FOODON:03301710: apple (raw), exact identifier confirmed.
+- Actual query apple / irrigation / soil with all three sources, 3 matches per keyword per source:
+  100 preview nodes, 115 source relation records, 7 disconnected components.
+  1920 RDF triples extracted, RDF-isomorphic after Turtle serialization and reload.
+- Exact restriction deletion: passed.
+- Reused editor renderer smoke test with Streamlit/PyVis stubs: real sample payload contains
+  100 nodes, 102 edges, 1920 RDF triples and 3 external glossaries. Every edge has exact
+  RDF deletion IDs. Line-oriented base RDF export is isomorphic to sample graph.
+- Full browser application test: NOT RUN (Streamlit and PyVis unavailable here; dependency
+  installation could not obtain packages). Test locally before deployment.
+
+V10.1 integration validation
+- Six original engine tests rerun: passed.
+- Seven integration tests: passed. Includes independent blank-node scoping,
+  named URI identity vs homonyms, unmodified original graphs, atomic rejection,
+  layer persistence and preservation of an edited checkpoint.
+- Existing real extracted sample + two complete fictional TTL files:
+  108 visual nodes, 109 projected relations before the test cross-file link;
+  RDF-isomorphic Turtle round-trip. Cross-file assertion verified after reload.
+- Actual editor payload (three full glossaries) executed in Node.js with mock
+  DOM/vis objects. Verified source-layer hiding, custom type, edit/delete/style
+  export, Python integration of the edited TTL, cross-file connection, checkpoint,
+  stale event rejection, and rollback of malformed input.
+- Browser bridge protocol mock: same-editor config updates do not reload the
+  child, stale request rejected, current TTL forwarded, new editor mounted.
+- Python and JavaScript syntax checks: passed.
+- Full Streamlit/PyVis browser test: NOT COMPLETED. Missing dependencies could
+  not be installed; browser smoke test was blocked/timed out in this environment.
+  The actual bridge and classic fallback require local testing before deployment.
+
+V10.2 hotfix validation
+- 13 Python unit tests: passed.
+- Bridge protocol mock: passed, including explicit stale-request error and forwarding acknowledgement.
+- Actual editor JavaScript mock: passed, including initial bridge readiness gate, integration, edits, deletion, checkpoint and rollback.
+- Python syntax compilation: passed.
+- Live Streamlit/PyVis browser test: NOT RUN (dependencies unavailable).

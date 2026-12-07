@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const sent=[],childSent=[],listeners={},frameListeners={};
+let reloads=0;
+const child={postMessage:m=>childSent.push(m)},parent={postMessage:m=>sent.push(m)};
+const frame={style:{},contentWindow:child,addEventListener:(n,f)=>frameListeners[n]=f,set srcdoc(v){reloads++;this.html=v}};
+const waiting={};const window={parent,addEventListener:(n,f)=>listeners[n]=f};
+vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'..','canvas_component','bridge.js'),'utf8'),{window,document:{getElementById:id=>id==='canvas'?frame:waiting},TextEncoder,Number,Math});
+const msg=(source,data)=>listeners.message({source,data});
+const config={bridgeEnabled:true,requestId:'q1'};
+msg(parent,{type:'streamlit:render',args:{editor_id:'e1',editor_html:'original',config,height:950}});assert.equal(reloads,1);
+msg(parent,{type:'streamlit:render',args:{editor_id:'e1',editor_html:'changed config',config:{...config,requestId:'q2'},height:950}});assert.equal(reloads,1);assert.equal(childSent.at(-1).config.requestId,'q2');
+msg(child,{type:'oe-canvas-commit',editorId:'e1',eventId:'a',operation:'integrate',requestId:'q1',ttl:'stale'});assert(!sent.some(x=>x.type==='streamlit:setComponentValue'));assert.equal(childSent.at(-1).type,'oe-canvas-local-error');assert.equal(childSent.at(-1).eventId,'a');
+msg(child,{type:'oe-canvas-commit',editorId:'e1',eventId:'b',operation:'integrate',requestId:'q2',ttl:'edited TTL'});assert.equal(sent.at(-1).value.ttl,'edited TTL');assert.equal(childSent.at(-1).type,'oe-canvas-forwarded');
+msg(parent,{type:'streamlit:render',args:{editor_id:'e2',editor_html:'next',config,height:950}});assert.equal(reloads,2);
+console.log('Bridge protocol mock: same-editor config update, stale request rejection, TTL forwarding, fresh editor mount passed.');

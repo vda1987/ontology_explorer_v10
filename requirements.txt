@@ -1,0 +1,6 @@
+streamlit>=1.51,<2
+rdflib>=7,<8
+networkx>=3,<4
+pyvis==0.3.2
+numpy>=1.26,<3
+pandas>=2,<3

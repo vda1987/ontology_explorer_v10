@@ -1,0 +1,19 @@
+@prefix prod: <https://example.org/legre-demo/production#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fictional, independent demonstration fragment; not a canonical LeGreNi axiom.
+<https://example.org/legre-demo/production> a owl:Ontology ;
+    rdfs:label "Demo — apple production"@en .
+
+prod:Orchard a owl:Class ; rdfs:label "Orchard"@en ;
+    rdfs:comment "A site where fruit trees are cultivated."@en .
+prod:AppleBatch a owl:Class ; rdfs:label "Apple batch"@en .
+prod:produces a owl:ObjectProperty ; rdfs:label "produces"@en .
+prod:Orchard rdfs:subClassOf [ a owl:Restriction ;
+    owl:onProperty prod:produces ; owl:someValuesFrom prod:AppleBatch ] .
+
+prod:OrchardDemo a owl:NamedIndividual, prod:Orchard ;
+    rdfs:label "Demo orchard"@en ; prod:produces prod:AppleBatchDemo .
+prod:AppleBatchDemo a owl:NamedIndividual, prod:AppleBatch ;
+    rdfs:label "Demo apple batch"@en .

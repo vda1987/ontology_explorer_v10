@@ -1,0 +1,16 @@
+@prefix dist: <https://example.org/legre-demo/distribution#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fictional, independent demonstration fragment; not a canonical LeGreNi axiom.
+<https://example.org/legre-demo/distribution> a owl:Ontology ;
+    rdfs:label "Demo — food distribution"@en .
+
+dist:DistributionCentre a owl:Class ; rdfs:label "Distribution centre"@en .
+dist:StorageFacility a owl:Class ; rdfs:label "Storage facility"@en .
+dist:usesStorage a owl:ObjectProperty ; rdfs:label "uses storage"@en .
+
+dist:CentreDemo a owl:NamedIndividual, dist:DistributionCentre ;
+    rdfs:label "Demo distribution centre"@en ; dist:usesStorage dist:StorageDemo .
+dist:StorageDemo a owl:NamedIndividual, dist:StorageFacility ;
+    rdfs:label "Demo storage facility"@en .
